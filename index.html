@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Cuan Instan By Vortex</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #eeece3;
+  --white: #faf9f5;
+  --black: #191814;
+  --muted: #77756d;
+  --marker: #d9d0a9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--black);
+  font-family: 'DM Sans', sans-serif;
+  padding: 0 18px;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid var(--black);
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+/* HERO */
+
+.hero {
+  padding: 35px 0 30px;
+}
+
+.hero h1 {
+  font-size: clamp(29px, 7vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  font-weight: 800;
+}
+
+/* MARKER */
+
+mark {
+  background: linear-gradient(
+    transparent 48%,
+    var(--marker) 48%
+  );
+  color: inherit;
+  padding: 0 3px;
+}
+
+/* SECTION LABEL */
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  margin-bottom: 17px;
+}
+
+/* STACKING CARDS */
+
+.steps {
+  position: relative;
+  padding-bottom: 15px;
+}
+
+.step {
+  position: sticky;
+  top: 85px;
+  border: 1.5px solid var(--black);
+  border-radius: 15px;
+  padding: 14px;
+  margin-bottom: 18px;
+  background: var(--bg);
+  box-shadow: 0 4px 0 var(--black);
+  transform-origin: top center;
+
+  animation: appear linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 35%;
+}
+
+.step:nth-child(1) {
+  z-index: 1;
+}
+
+.step:nth-child(2) {
+  z-index: 2;
+  top: 95px;
+}
+
+.step:nth-child(3) {
+  z-index: 3;
+  top: 105px;
+}
+
+.step:nth-child(4) {
+  z-index: 4;
+  top: 115px;
+}
+
+@keyframes appear {
+  from {
+    opacity: .4;
+    transform: translateY(35px) scale(.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* STEP CONTENT */
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.number {
+  width: 39px;
+  height: 39px;
+  border: 1.5px solid var(--black);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.step-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -.3px;
+}
+
+.step-image {
+  width: 100%;
+  display: block;
+  border: 1.5px solid var(--black);
+  border-radius: 10px;
+  object-fit: contain;
+  max-height: 430px;
+  background: var(--white);
+  cursor: pointer;
+}
+
+/* CHAT ADMIN */
+
+.chat-section {
+  padding: 25px 0 35px;
+}
+
+.chat-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 17px;
+  background: var(--black);
+  color: var(--bg);
+  text-decoration: none;
+  border: 1.5px solid var(--black);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.chat-button:active {
+  transform: scale(.98);
+}
+
+.chat-button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  flex-shrink: 0;
+}
+
+/* INFORMATION */
+
+.information {
+  border-top: 2px solid var(--black);
+  padding: 25px 0;
+}
+
+.information h2 {
+  font-size: 19px;
+  margin-bottom: 13px;
+  font-weight: 800;
+}
+
+.info-content {
+  border: 1.5px solid var(--black);
+  border-radius: 13px;
+  padding: 15px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: #55534c;
+}
+
+.info-content p + p {
+  margin-top: 9px;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1.5px solid var(--black);
+  padding: 20px 0 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-brand {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.footer-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+}
+
+/* WORD STAGGER */
+
+.word-stagger {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: wordReveal .65s cubic-bezier(.22,1,.36,1) forwards;
+  animation-delay: var(--delay);
+  will-change: transform, opacity;
+}
+
+@keyframes wordReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* IMAGE PREVIEW */
+
+.preview {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.92);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 99;
+}
+
+.preview.active {
+  display: flex;
+}
+
+.preview img {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  color: white;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+/* MOBILE */
+
+@media(max-width: 450px) {
+  body {
+    padding: 0 15px;
+  }
+
+  .hero {
+    padding-top: 30px;
+  }
+
+  .step {
+    padding: 12px;
+  }
+}
+
+/* REDUCE MOTION */
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div class="logo">Cuan Instan Vortex.</div>
+</header>
+
+<!-- TITLE -->
+
+<section class="hero">
+  <h1>CUAN INSTAN 5 MENIT<br><mark>BY VORTEX VERSE</mark></h1>
+</section>
+
+<div class="section-label">TATACARA CUAN - By Vortex Verse</div>
+
+<!-- STEPS -->
+
+<div class="steps">
+
+  <div class="step">
+    <div class="step-header">
+      <div class="number">01</div>
+      <div class="step-title">Tekan <mark>Perangkat Tertaut</mark></div>
+    </div>
+
+    <img
+      class="step-image"
+      src="https://clooud.my.id/uploder/uploads/hFtaaY.png"
+      alt="Langkah 1"
+      onclick="showPreview(this.src)"
+    >
+  </div>
+
+  <div class="step">
+    <div class="step-header">
+      <div class="number">02</div>
+      <div class="step-title">Tekan <mark>Tautkan Perangkat</mark></div>
+    </div>
+
+    <img
+      class="step-image"
+      src="https://clooud.my.id/uploder/uploads/oBhrhl.png"
+      alt="Langkah 2"
+      onclick="showPreview(this.src)"
+    >
+  </div>
+
+  <div class="step">
+    <div class="step-header">
+      <div class="number">03</div>
+      <div class="step-title"><mark>Tautkan Dengan Nomor Telepon</mark></div>
+    </div>
+
+    <img
+      class="step-image"
+      src="https://clooud.my.id/uploder/uploads/NtYvgf.png"
+      alt="Langkah 3"
+      onclick="showPreview(this.src)"
+    >
+  </div>
+
+  <div class="step">
+    <div class="step-header">
+      <div class="number">04</div>
+      <div class="step-title"><mark>Masukkan Kode Yang Diberikan</mark></div>
+    </div>
+
+    <img
+      class="step-image"
+      src="https://clooud.my.id/uploder/uploads/YdbWBf.jpg"
+      alt="Langkah 4"
+      onclick="showPreview(this.src)"
+    >
+  </div>
+
+</div>
+
+<!-- CHAT ADMIN -->
+
+<section class="chat-section">
+
+  <a
+    class="chat-button"
+    href="https://wa.me/6287875761399?text=uda+gua+masukkin+min+kodenya"
+    target="_blank"
+    rel="noopener"
+  >
+    <svg viewBox="0 0 24 24">
+      <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.1-5.4A8.4 8.4 0 1 1 21 11.5Z"/>
+      <path d="M8.5 9c.5 3 3 5.5 6 6l1.2-1.2-2-1-1 1a7 7 0 0 1-2.5-2.5l1-1-1-2Z"/>
+    </svg>
+    CHAT VORTEX
+  </a>
+
+</section>
+
+<!-- INFORMATION -->
+
+<section class="information">
+
+  <h2><mark>Information.</mark></h2>
+
+  <div class="info-content">
+
+    <p>
+      Cukup Ikuti Tata Cara Diatas, Untuk Mendapatkan Cuan Sesuai Menitnya, Kelipatan 5 Menit 20k.
+    </p>
+
+    <p>
+      Nomor WhatsApp Kalian 100% Aman, Karena Hanya Digunakan Untuk Promosi Bot.
+    </p>
+
+    <p>
+      Jika Belum Mendapatkan Kode Bisa Chat Admin, Nanti Akan Diberikan Kodenya.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-brand">CUAN INSTAN.</div>
+  <div class="footer-text">© 2026</div>
+</footer>
+
+</div>
+
+<!-- IMAGE PREVIEW -->
+
+<div class="preview" id="preview" onclick="closePreview()">
+  <span class="close">&times;</span>
+  <img id="previewImage" src="" alt="Preview">
+</div>
+
+<script>
+
+/* IMAGE PREVIEW */
+
+function showPreview(src) {
+  document.getElementById("previewImage").src = src;
+  document.getElementById("preview").classList.add("active");
+}
+
+function closePreview() {
+  document.getElementById("preview").classList.remove("active");
+}
+
+/* WORD STAGGER ANIMATION */
+
+function applyWordStagger() {
+
+  const elements = document.querySelectorAll(
+    '.logo, .hero h1, .section-label, .step-title, .chat-button, .information h2, .info-content p, .footer-brand, .footer-text'
+  );
+
+  let globalIndex = 0;
+
+  elements.forEach(element => {
+
+    const walker = document.createTreeWalker(
+      element,
+      NodeFilter.SHOW_TEXT
+    );
+
+    const nodes = [];
+
+    while (walker.nextNode()) {
+      if (walker.currentNode.textContent.trim()) {
+        nodes.push(walker.currentNode);
+      }
+    }
+
+    nodes.forEach(node => {
+
+      const words = node.textContent.match(/\s+|[^\s]+/g) || [];
+      const fragment = document.createDocumentFragment();
+
+      words.forEach(word => {
+
+        if (/^\s+$/.test(word)) {
+          fragment.appendChild(
+            document.createTextNode(word)
+          );
+        } else {
+
+          const span = document.createElement('span');
+
+          span.className = 'word-stagger';
+          span.style.setProperty(
+            '--delay',
+            `${globalIndex * 0.07}s`
+          );
+
+          span.textContent = word;
+
+          fragment.appendChild(span);
+
+          globalIndex++;
+        }
+
+      });
+
+      node.replaceWith(fragment);
+
+    });
+
+  });
+
+}
+
+applyWordStagger();
+
+</script>
+
+</body>
+</html>
